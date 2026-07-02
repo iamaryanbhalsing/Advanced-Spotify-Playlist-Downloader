@@ -85,6 +85,50 @@ MIT License
 Copyright (c) 2026 Aryan Bhalsing
 ```
 
+---
+Logic Breakdown
+## 1. Initialization Phase
+
+Parse command line arguments (argparse)
+Load environment variables (.env)
+Create Spotify client:
+Public mode: SpotifyClientCredentials (no login)
+Private mode: SpotifyOAuth (with browser login flow)
+
+
+## 2. Playlist Fetching (get_songs)
+
+Extract playlist ID from URL
+Use pagination (offset + limit=100) to fetch all tracks
+Enrich each song with:
+Track name, artists (joined with comma)
+Album name, artwork URL
+Duration (in seconds)
+Track number, release date
+
+
+## 3. Download Logic (process_song)
+For each song (in parallel):
+
+Sanitize filename (remove illegal characters)
+Check if file already exists → skip if yes
+YouTube Search (using yt-dlp):
+Query: "{track} {artists} official audio"
+Filter results by duration match (±10 seconds)
+
+## Download Best Audio:
+Uses bestaudio/best
+Auto converts to 320kbps MP3
+Duration filter to avoid wrong videos
+
+## Download Artwork
+Embed Metadata using eyed3:
+Artist, Title, Album
+Track number, Release year
+Album cover (front)
+
+Move to final location + cleanup temp files
+---
 
 ## 📫 Contact & Socials
 
