@@ -71,16 +71,26 @@ Bashpython main.py <playlist_url> \
 ---
 
 Project Structure
-```textspotify-downloader-advanced/
+```bashspotify-downloader-advanced/
 ├── main.py                 # Main CLI script
 ├── requirements.txt        # Dependencies
-├── .env.example            # Environment template
+├── .env.example            # Environment template [After Cloning You should make this file By your own]
 ├── README.md               # This file
 └── downloads/              # Auto-created output folder
 ```
 
+.env file Content
+``` .env/
+SPOTIFY_CLIENT_ID=your_client_id
+SPOTIFY_CLIENT_SECRET=your_client_secret
+# For private playlists:
+# SPOTIFY_USERNAME=your_username
+# SPOTIFY_REDIRECT_URI=http://localhost:8888/callback
+```
 
-```text
+
+
+```
 MIT License
 Copyright (c) 2026 Aryan Bhalsing
 ```
